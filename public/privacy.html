@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>London 2147: privacy</title><style>body{margin:0;background:#000;color:#ff8a3c;font:18px/1.5 "Hammersmith One",system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:32px 20px 60px}h1{font-size:34px;line-height:1.15;color:#ff6a00;margin:0 0 18px}h2{font-size:23px;color:#ff6a00;margin:30px 0 8px}a{color:#fff}p,li{color:#e9e3da}button,input{font:inherit;min-height:46px;border:1px solid #ff6a00;background:#160900;color:#fff;padding:0 14px;border-radius:0}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}</style></head><body><main>
+<h1>Privacy</h1>
+<p>This page is real, not part of the story. London 2147 is a game by Shayney Studios. This is a test version.</p>
+<h2>What is kept</h2>
+<ul><li>A citizen number, your answers, your score and your place in the game.</li><li>Your vote, and any idea you send to the State. Shayney Studios reads the ideas. Please don’t put personal details in them.</li><li id="em">Your email address is not kept.</li></ul>
+<p>Your browser also remembers your citizen, so you can come back on the same device. There are no adverts and no tracking.</p>
+<p>The page loads its lettering from Google Fonts, so Google can see the internet address of your device.</p>
+<h2>Why, and where</h2>
+<p>It is kept so that the game works. It is stored by Netlify, the company that hosts this site, which may store it outside the UK. It is not sold or shared with anyone else.</p>
+<h2>Removing it</h2>
+<p>Your record is kept until you delete it or the test ends. To delete it, open your citizen card and choose “Delete my record”. This removes everything, including your vote.</p>
+<p id="ct">For anything else, ask the person who sent you this link.</p>
+<p>If you are in the UK and unhappy with how your details are used, you can complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a>.</p>
+<p><a href="/">Back to London 2147</a></p>
+<script>fetch('/api/config').then(r=>r.json()).then(c=>{if(!c.contact)return;document.getElementById('em').textContent='Your email address, if you give it, and whether you asked for the monthly newspaper. No emails are sent yet.';document.getElementById('ct').textContent='For anything else, write to '+c.contact+'. You can ask to see, correct or remove what is kept about you.'}).catch(()=>{})</script>
+</main></body></html>

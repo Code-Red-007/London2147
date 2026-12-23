@@ -1,0 +1,7 @@
+{
+  "name": "london2147",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": { "@netlify/blobs": "11.1.15" }
+}
