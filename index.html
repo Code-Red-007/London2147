@@ -706,7 +706,7 @@ function score(a){                       // same answers always give the same re
   const savant=test.every((t,i)=>t[0]==='r'||a[i]===3);
   if(savant) return {p:52+h%9,k:'ord',num,x:'savant',sv:2+h%8};   // a savant's mind fakes the reading
   if(n[3]>=8) return {p,k:'pure',num};
-  if(n[1]>=6) return {p,k:'elite',num};
+  if(n[1]>=6&&p>=65) return {p:Math.min(99,p+15),k:'elite',num};   // the elite answer like the elite, and their score is always 80% or more
   if(n[2]>=5) return {p,k:'obs',num,x:'glitch'};
   return {p,k:p>=75?'full':p>=50?'ord':p>=25?'obs':'low',num};
 }
@@ -893,6 +893,7 @@ const intime=()=>cw.done&&cw.t<=300, got=()=>rep.length+(intime()?1:0)+(idea.ok?
 const NEED=5, UP=2, DOWN=1;                   // reports needed for a vote; points for a true report, and for a false one
 function now(){const r=score(ans);r.p=Math.max(0,Math.min(100,r.p+rep.length*UP-bad*DOWN+cpts()));
   if(hunted){r.p=Math.min(r.p,CAUGHT);r.k='low';delete r.sv;return r}
+  if(r.k==='elite'&&r.p<75)r.k='ord';           // too many false reports, and the elite let you go
   if(!r.x&&['full','ord','obs','low'].includes(r.k)){const was=r.k;r.k=r.p>=75?'full':r.p>=50?'ord':r.p>=25?'obs':'low';r.rose=was==='low'&&r.k!=='low'}   // the status follows the percentage
   return r}
 function split(){                             // every sentence can be reported

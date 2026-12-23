@@ -2,6 +2,8 @@
 [build]
   publish = "public"
   functions = "netlify/functions"
+  # Updates are uploaded as loose files, with no folders. This puts each one where it belongs.
+  command = "mkdir -p public netlify/functions; for f in index admin privacy; do if [ -f $f.html ]; then cp $f.html public/$f.html; fi; done; if [ -f api.mjs ]; then cp api.mjs netlify/functions/api.mjs; fi"
 
 [build.environment]
   NODE_VERSION = "22"
