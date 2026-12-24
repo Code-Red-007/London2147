@@ -7,11 +7,11 @@
 <p>Your browser also remembers your citizen, so you can come back on the same device. There are no adverts and no tracking.</p>
 <p>The page loads its lettering from Google Fonts, so Google can see the internet address of your device.</p>
 <h2>Why, and where</h2>
-<p>It is kept so that the game works. It is stored by Netlify, the company that hosts this site, which may store it outside the UK. Payments are handled by Payhip and the card company it uses, under their own privacy notices. Your details are not sold.</p>
+<p>It is kept so that the game works. It is stored by Netlify, the company that hosts this site, which may store it outside the UK. Emails are sent for us by Brevo, which is given your address to do it. Payments are handled by Payhip and the card company it uses, under their own privacy notices. Your details are not sold.</p>
 <h2>Removing it</h2>
 <p>Your record is kept until you delete it or the test ends. To delete it, open your citizen card and choose “Delete my record”. This removes everything in the game, including your vote. It does not cancel a subscription, and the record of your payments is kept. Cancel the subscription first.</p>
 <p id="ct">For anything else, ask the person who sent you this link.</p>
 <p>If you are in the UK and unhappy with how your details are used, you can complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a>.</p>
 <p><a href="/">Back to London 2147</a></p>
-<script>fetch('/api/config').then(r=>r.json()).then(c=>{if(!c.contact)return;document.getElementById('em').textContent='Your email address, if you give it, and whether you asked for the monthly newspaper. No emails are sent yet.';document.getElementById('ct').textContent='For anything else, write to '+c.contact+'. You can ask to see, correct or remove what is kept about you.'}).catch(()=>{})</script>
+<script>fetch('/api/config').then(r=>r.json()).then(c=>{if(!c.contact)return;document.getElementById('em').textContent='Your email address, if you give it, and whether you asked for the monthly newspaper. When you subscribe, we email you a code to check the address is yours. The monthly newspaper is not being emailed yet.';document.getElementById('ct').textContent='For anything else, write to '+c.contact+'. You can ask to see, correct or remove what is kept about you.'}).catch(()=>{})</script>
 </main></body></html>

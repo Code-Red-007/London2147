@@ -474,7 +474,7 @@ body.cwo{overflow:hidden}
 </style>
 <div id="shp" role="dialog" aria-label="Share" hidden><p id="shh"></p><img id="shi" alt=""><button class="k" id="shs">Share</button><button id="shc">Copy the words</button><button id="shx">Close</button></div>
 <footer>Fiction. An alternate reality game (ARG). Test version.<br><a href="https://shayneystudios.com" target="_blank" rel="noopener">© 2026 Shayney Studios</a></footer>
-<style>#kp{margin:0 0 26px}#kp h2{margin-bottom:8px}#kp p{margin:0 0 12px}#kp .b2{margin:0 0 10px}#kpm{overflow-wrap:anywhere}#sbx{max-width:440px;width:calc(100% - 32px);box-sizing:border-box;padding:24px 20px;background:#160900;color:#e9e3da;border:1px solid #ff6a00}#sbx::backdrop{background:#000c}#sbx h2{margin:0 0 12px;color:#ff6a00}#sbx p{margin:12px 0}#sbx input{width:100%;box-sizing:border-box;margin:6px 0}#sbx button,#sbx a.k{width:100%;box-sizing:border-box;display:block;text-align:center}#sbw{overflow-wrap:anywhere}#sbx #sbf .k,#sbx a.k{background:#ff6a00;color:#000;border:0;min-height:50px;font:inherit;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center}#sbx input{min-height:48px;padding:0 12px;background:#000;color:#fff;border:1px solid #ff6a00;font:inherit}#ask small a{color:inherit}</style>
+<style>#kp{margin:0 0 26px}#kp h2{margin-bottom:8px}#kp p{margin:0 0 12px}#kp .b2{margin:0 0 10px}#kpm{overflow-wrap:anywhere}#sbx{max-width:440px;width:calc(100% - 32px);box-sizing:border-box;padding:24px 20px;background:#160900;color:#e9e3da;border:1px solid #ff6a00}#sbx::backdrop{background:#000c}#sbx h2{margin:0 0 12px;color:#ff6a00}#sbx p{margin:12px 0}#sbx input{width:100%;box-sizing:border-box;margin:6px 0}#sbx button,#sbx a.k{width:100%;box-sizing:border-box;display:block;text-align:center}#sbw{overflow-wrap:anywhere}#sbx [hidden]{display:none}#sbt{overflow-wrap:anywhere}#sbx #sbf .k,#sbx #sbk .k,#sbx a.k{background:#ff6a00;color:#000;border:0;min-height:50px;font:inherit;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center}#sbx input{min-height:48px;padding:0 12px;background:#000;color:#fff;border:1px solid #ff6a00;font:inherit}#ask small a{color:inherit}</style>
 
 <script>
 // ---- Keeping citizens. The game above knows nothing about storage: it hands over a snapshot, and can be started from one.
@@ -507,7 +507,7 @@ body.cwo{overflow:hidden}
     busy = true; const r = window.L47now(), b = { state: s, p: r.p, k: r.k };
     try {
       if (!me?.live) { const o = await api('citizen', 'POST', { ...b, num: r.num }, null); me = { num: o.num, key: o.key, live: true }; store(); if (o.num !== r.num && s.at === 'res') window.L47show();
-        if (cfg.pay && !o.sub) { let y = false; try { const m = localStorage.getItem('ldn2147mail'); y = !!m && (await api('sub', 'POST', { email: m })).sub; } catch {} if (y !== !!s.sub) window.L47sub(y); } }   // a subscriber who takes the test again keeps the paper
+        if (cfg.pay && !o.sub) { let y = false; try { const m = JSON.parse(localStorage.getItem('ldn2147mail') || '{}'); y = !!m.token && !!(await api('sub', 'POST', { ...m, quiet: true })).sub; } catch {} if (y !== !!s.sub) window.L47sub(y); } }   // a subscriber who takes the test again keeps the paper
       else { const o = await api('citizen', 'PUT', b); if (cfg.pay && typeof o.sub === 'boolean' && o.sub !== s.sub) window.L47sub(o.sub); }
       last = j; me.state = s; store(); box(''); payq();
     } catch (e) { if (e.code === 401) { me = null; store(); } box('Your place could not be saved just now. We will keep trying.'); }
@@ -544,17 +544,24 @@ body.cwo{overflow:hidden}
   const SUBS = '#buy,#rbuy,[data-vs],[data-csub],[data-rs]'; let sbx = null, poll = 0;
   const unlocked = () => { clearInterval(poll); poll = 0; sbx?.close(); paper = null; window.L47sub(true); last = ''; save(true); };
   async function check() { if (document.hidden || !me?.live) return; try { if ((await api('sub')).sub) unlocked(); } catch {} }
+  let mail = ''; const step = id => ['sbf', 'sbk', 'sbp'].forEach(x => { $(x).hidden = x !== id; });
+  function next(o) { if (o.sub) return unlocked(); step('sbp'); $('sba').href = o.link; $('sbw').textContent = 'Pay with this email: ' + mail; $('sba').focus(); clearInterval(poll); poll = setInterval(check, 6000); }
   function shop() {
     if (!sbx) { sbx = document.createElement('dialog'); sbx.id = 'sbx'; sbx.setAttribute('aria-labelledby', 'sbh'); document.body.append(sbx);
-      sbx.innerHTML = '<h2 id="sbh">Subscribe to Acta London</h2><p>£4 a month. It renews every month until you cancel. Payment is taken by Payhip.</p><form id="sbf" novalidate><label for="sbe">Your email address</label><input id="sbe" type="email" autocomplete="email" maxlength="200"><p>Use the same email when you pay, so the paper knows it is you. Already subscribed? Enter it here to unlock the paper.</p><button class="k">Continue</button></form><div id="sbp" hidden><p><b id="sbw"></b></p><a id="sba" class="k" target="_blank" rel="noopener">Pay £4 a month on Payhip</a><p>Keep this page open. It unlocks by itself after you pay, usually within a minute.</p></div><p id="sbm" role="status"></p><button id="sbc" class="b2">Close</button>';
+      sbx.innerHTML = '<h2 id="sbh">Subscribe to Acta London</h2><p>£4 a month. It renews every month until you cancel. Payment is taken by Payhip.</p><form id="sbf" novalidate><label for="sbe">Your email address</label><input id="sbe" type="email" autocomplete="email" maxlength="200"><p>We will email you a code, to check that the address is yours. Use the same email when you pay. Already subscribed? Enter it here to unlock the paper.</p><button class="k">Continue</button></form><form id="sbk" novalidate hidden><label for="sbn">The code we sent to <b id="sbt"></b></label><input id="sbn" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><p>It has six digits and works for 15 minutes. If it has not come, look in your junk folder.</p><button class="k">Check the code</button><button type="button" id="sbr" class="b2">Change the email or send a new code</button></form><div id="sbp" hidden><p><b id="sbw"></b></p><a id="sba" class="k" target="_blank" rel="noopener">Pay £4 a month on Payhip</a><p>Keep this page open. It unlocks by itself after you pay, usually within a minute.</p></div><p id="sbm" role="status"></p><button id="sbc" class="b2">Close</button>';
       $('sbc').onclick = () => sbx.close();
       $('sbf').onsubmit = async e => { e.preventDefault(); const v = $('sbe').value.trim(); if (!v || !$('sbe').checkValidity()) { $('sbm').textContent = 'Please enter a valid email address.'; return; }
         $('sbm').textContent = 'Checking the file.'; if (!me?.live) await save(true);
         if (!me?.live) { $('sbm').textContent = 'Your place could not be saved just now, so please do not pay yet. Try again in a minute.'; return; }
-        try { const o = await api('sub', 'POST', { email: v }); $('sbm').textContent = ''; try { localStorage.setItem('ldn2147mail', v); } catch {} if (o.sub) return unlocked();
-          $('sba').href = o.link; $('sbw').textContent = 'Pay with this email: ' + v; $('sbp').hidden = false; $('sba').focus(); clearInterval(poll); poll = setInterval(check, 6000); }
-        catch (x) { $('sbm').textContent = x.code === 400 ? 'Please enter a valid email address.' : 'That did not work, so please do not pay yet. Try again in a minute.'; } }; }
-    $('sbp').hidden = true; $('sbm').textContent = ''; if (!$('sbe').value) $('sbe').value = $('email').value; sbx.showModal();
+        let m = {}; try { m = JSON.parse(localStorage.getItem('ldn2147mail') || '{}'); } catch {}
+        try { const o = await api('sub', 'POST', { email: v, token: m.email === v ? m.token : '' }); $('sbm').textContent = ''; mail = v;
+          if (o.code) { step('sbk'); $('sbt').textContent = v; $('sbn').value = ''; $('sbn').focus(); } else next(o); }
+        catch (x) { $('sbm').textContent = x.code === 400 ? 'Please enter a valid email address.' : x.code === 429 ? 'Too many codes have been sent. Please try again in an hour.' : 'The email could not be sent, so please do not pay yet. Try again in a minute.'; } };
+      $('sbk').onsubmit = async e => { e.preventDefault(); $('sbm').textContent = 'Checking the code.';
+        try { const o = await api('code', 'POST', { code: $('sbn').value }); $('sbm').textContent = ''; try { localStorage.setItem('ldn2147mail', JSON.stringify({ email: mail, token: o.token })); } catch {} next(o); }
+        catch (x) { $('sbm').textContent = x.code === 400 ? 'That is not the code. Please check it and try again.' : x.code === 410 ? 'That code has run out. Please ask for a new one.' : 'That did not work. Please try again.'; } };
+      $('sbr').onclick = () => { step('sbf'); $('sbm').textContent = ''; $('sbe').focus(); }; }
+    step('sbf'); $('sbm').textContent = ''; if (!$('sbe').value) $('sbe').value = $('email').value; sbx.showModal();
   }
   addEventListener('click', e => { if (PV || !cfg?.pay || !e.target.closest?.(SUBS) || snap().sub) return; e.preventDefault(); e.stopImmediatePropagation(); shop(); }, true);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && poll) check(); });

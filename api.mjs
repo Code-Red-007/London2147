@@ -4,8 +4,10 @@
 //   i/<issue>/<number> one idea for the State, and Shaney's decision on it
 //   e/<number>        an email address. Only used once CONTACT_EMAIL is set, because the privacy notice needs a contact.
 //   p/<email hash>/<subscription>  a paid subscription, as Payhip reported it: when it began, and when it ends
-//   h/<email hash>    the citizens that email unlocks: the last three to ask, so a subscriber can always get back in
-//   l/<number>        which email a citizen says they subscribe with
+//   h/<email hash>    the citizens that email unlocks: the last three to prove it is theirs, so a subscriber can always get back in
+//   l/<number>        which email a citizen has proved is theirs
+//   k/<number>        a code we have emailed, scrambled, waiting to be typed in
+//   r/<who>           how many codes have been asked for lately, so nobody can flood an inbox
 //   f/<number>        a free pass, given in the office
 //   paper/<issue>     pages 2 to 16. They are put in through the office, never through the public files.
 //   pay               whether subscribing costs money yet. Until it is on, everybody can read everything.
@@ -69,6 +71,25 @@ function paidTo(start, at, year) {
     d.setUTCDate(Math.min(day, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate())); if (+d >= at - 36e5) return +d; }
   return at;
 }
+// Emails go out through Brevo. A code proves that an email belongs to the person typing it.
+async function post(to, subject, lines) {
+  const key = env('BREVO_KEY'), from = env('CONTACT_EMAIL'); if (!key) return 'nomail';
+  const html = lines.map(t => `<p>${t.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>`).join('');
+  try {
+    const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', signal: AbortSignal.timeout(8000), headers: { 'api-key': key, 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ sender: { name: 'Acta London', email: from }, replyTo: { email: from }, to: [{ email: to }], subject, textContent: lines.join('\n\n'), htmlContent: `<html><body style="font:18px/1.5 Georgia,serif;color:#111;max-width:560px">${html}</body></html>` }) });
+    if (r.ok) return ''; const o = await r.json().catch(() => ({})); console.error('Brevo', r.status, o.code); return `${r.status} ${String(o.message || o.code || '').slice(0, 200)}`;
+  } catch (x) { console.error('Brevo', x.name); return 'Brevo did not answer'; }
+}
+async function tooMany(s, who, most, span) {
+  const k = 'r/' + who, now = Date.now(), r = await s.get(k, { type: 'json' }), o = r && now - r.at < span ? r : { at: now, n: 0 };
+  if (o.n >= most) return true; o.n++; await s.setJSON(k, o); return false;
+}
+async function prove(s, num, h, token) {               // this citizen has shown the email is theirs
+  const was = await s.get('h/' + h, { type: 'json' }), t = token || randomBytes(18).toString('base64url'), keys = was?.keys || [];
+  await s.setJSON('h/' + h, { nums: [num, ...(was?.nums || []).filter(n => n !== num)].slice(0, 3), keys: token ? keys : [hash(t), ...keys].slice(0, 5) });
+  await s.setJSON('l/' + num, { h }); return t;
+}
 async function payhip(req, s) {                        // Payhip tells us when a subscription starts or ends
   const key = env('PAYHIP_KEY'); if (!key) return out({ error: 'setup' }, 503);
   const t = await req.text(); if (t.length > MAX) throw 413;
@@ -105,7 +126,7 @@ async function all(s, prefix) {
   for (let i = 0; i < blobs.length; i += 25) L.push(...await Promise.all(blobs.slice(i, i + 25).map(b => s.get(b.key, { type: 'json' }))));
   return L.filter(Boolean);
 }
-const wipe = (s, num) => Promise.all([`c/${num}`, `v/${ISSUE}/${num}`, `i/${ISSUE}/${num}`, `e/${num}`, `l/${num}`, `f/${num}`].map(k => s.delete(k)));
+const wipe = (s, num) => Promise.all([`c/${num}`, `v/${ISSUE}/${num}`, `i/${ISSUE}/${num}`, `e/${num}`, `l/${num}`, `f/${num}`, `k/${num}`, `r/${num}`].map(k => s.delete(k)));
 
 export default async function handler(req) {
   const path = new URL(req.url).pathname.replace(/^\/api\/?/, ''), M = req.method;
@@ -146,11 +167,27 @@ export default async function handler(req) {
     if (path === 'sub') {                                // "I subscribe with this email"
       const c = await citizen(req, s);
       if (M === 'POST') {
-        const mail = mailOf((await body(req)).email); if (!mail) return out({ error: 'bad email' }, 400);
-        const h = hash(mail), was = await s.get('h/' + h, { type: 'json' });
-        await s.setJSON('l/' + c.num, { h }); await s.setJSON('h/' + h, { nums: [c.num, ...(was?.nums || []).filter(n => n !== c.num)].slice(0, 3) });
+        const b = await body(req), mail = mailOf(b.email); if (!mail) return out({ error: 'bad email' }, 400);
+        const h = hash(mail), was = await s.get('h/' + h, { type: 'json' }), t = String(b.token || '');
+        if (t && (was?.keys || []).some(k => same(k, hash(t)))) await prove(s, c.num, h, t);                  // this device has proved it before
+        else if ((await s.get('l/' + c.num, { type: 'json' }))?.h !== h || !was?.nums?.includes(c.num)) {
+          if (b.quiet === true) return out({ sub: false });
+          if (!env('BREVO_KEY')) return out({ error: 'mail' }, 503);
+          if (await tooMany(s, c.num, 5, 36e5) || await tooMany(s, h, 5, 36e5) || await tooMany(s, 'day', 250, 864e5)) return out({ error: 'too many' }, 429);
+          const code = String(randomInt(0, 1e6)).padStart(6, '0');
+          await s.setJSON('k/' + c.num, { h, code: hash(c.num + code), until: Date.now() + 9e5, n: 0 });
+          const bad = await post(mail, 'Your Acta London code', [`Your code is ${code}`, 'Type it into London 2147 to show that this email address is yours. It works for 15 minutes.', 'If you did not ask for it, you can ignore this email. Nobody can use your address without the code.', 'London 2147 is a game by Shayney Studios.']);
+          return bad ? out({ error: 'mail' }, 502) : out({ code: true });
+        }
       } else if (M !== 'GET') return out({ error: 'not found' }, 404);
       return out({ sub: await paidUp(s, c.num), link: PAYLINK });
+    }
+    if (path === 'code' && M === 'POST') {
+      const c = await citizen(req, s), b = await body(req), k = await s.get('k/' + c.num, { type: 'json' });
+      if (!k || k.until < Date.now() || k.n >= 5) return out({ error: 'old' }, 410);
+      if (!same(k.code, hash(c.num + String(b.code || '').replace(/\D/g, '')))) { k.n++; await s.setJSON('k/' + c.num, k); return out({ error: 'wrong' }, 400); }
+      await s.delete('k/' + c.num); const token = await prove(s, c.num, k.h);
+      return out({ sub: await paidUp(s, c.num), link: PAYLINK, token });
     }
     if (path === 'paper' && M === 'GET') {
       const pass = env('ADMIN_KEY'), pv = req.headers.get('x-preview') || '';
@@ -163,7 +200,7 @@ export default async function handler(req) {
       if (path === 'admin/all' && M === 'GET') {
         const [c, v, i, e, subs, f, pay, paper] = await Promise.all([all(s, 'c/'), all(s, `v/${ISSUE}/`), all(s, `i/${ISSUE}/`), all(s, 'e/'), all(s, 'p/'), all(s, 'f/'), s.get('pay', { type: 'json' }), s.get('paper/' + ISSUE, { type: 'json' })]);
         return out({ citizens: c.map(x => ({ num: x.num, p: x.p, k: x.k, created: x.created, updated: x.updated })), votes: v, ideas: i, emails: e,
-          subs: subs.map(p => ({ email: p.email, plan: p.plan, began: p.began, ended: p.ended || 0, live: live(p) })), free: f.map(x => x.num), pay: pay?.on === true, key: !!env('PAYHIP_KEY'), paper: paper ? paper.at : '', pv: hash('preview:' + pass) });
+          subs: subs.map(p => ({ email: p.email, plan: p.plan, began: p.began, ended: p.ended || 0, live: live(p) })), free: f.map(x => x.num), pay: pay?.on === true, key: !!env('PAYHIP_KEY'), mail: !!env('BREVO_KEY'), contact: env('CONTACT_EMAIL'), paper: paper ? paper.at : '', pv: hash('preview:' + pass) });
       }
       if (path === 'admin/paper' && M === 'POST') {
         const t = await req.text(); if (t.length > 3e6) throw 413; let p; try { p = JSON.parse(t); } catch { throw 400; }
@@ -171,8 +208,9 @@ export default async function handler(req) {
         await s.setJSON('paper/' + ISSUE, { issue: ISSUE, pages: p.pages, at: new Date().toISOString() }); return out({ ok: true });
       }
       if (path === 'admin/pay' && M === 'POST') { const on = (await body(req)).on === true;
-        if (on && !env('PAYHIP_KEY')) return out({ error: 'nokey' }, 400); if (on && !await s.get('paper/' + ISSUE, { type: 'json' })) return out({ error: 'nopaper' }, 400);
+        if (on && !env('PAYHIP_KEY')) return out({ error: 'nokey' }, 400); if (on && !env('BREVO_KEY')) return out({ error: 'nomail' }, 400); if (on && !await s.get('paper/' + ISSUE, { type: 'json' })) return out({ error: 'nopaper' }, 400);
         await s.setJSON('pay', { on, at: new Date().toISOString() }); return out({ ok: true }); }
+      if (path === 'admin/mail' && M === 'POST') { const bad = await post(env('CONTACT_EMAIL'), 'Acta London test', ['This is a test from your office. Emails are working.']); return bad ? out({ error: bad }, 502) : out({ ok: true }); }
       const b = await body(req); if (!NUM.test(b.num)) return out({ error: 'bad number' }, 400);
       if (path === 'admin/idea' && M === 'POST') { const k = `i/${ISSUE}/${b.num}`, i = await s.get(k, { type: 'json' }); if (!i) return out({ error: 'none' }, 404); i.ok = b.ok === true; await s.setJSON(k, i); return out({ ok: true }); }
       if (path === 'admin/free' && M === 'POST') { if (b.on === true) await s.setJSON('f/' + b.num, { num: b.num }); else await s.delete('f/' + b.num); return out({ ok: true }); }
