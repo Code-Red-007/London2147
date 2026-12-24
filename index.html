@@ -28,6 +28,8 @@ small,.sm{font-size:14px;color:var(--p)}
 .err{min-height:26px;margin:10px 0 0;color:#fff}
 footer{min-height:56px;padding:16px 20px;text-align:center;font-size:14px;color:var(--p)}
 footer a{color:inherit;display:inline-block;padding:10px 12px;margin-top:-6px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.stg{list-style:none;padding:0!important;margin:0!important;counter-reset:s}.stg li{position:relative;margin:0!important;padding:0 0 16px 34px!important;border-left:0}.stg li::before{content:'';position:absolute;left:4px;top:5px;width:14px;height:14px;box-sizing:border-box;border:2px solid #111;background:#fff;z-index:1}.stg li::after{content:'';position:absolute;left:10px;top:12px;bottom:-6px;width:2px;background:#111}.stg li:last-child::after{display:none}.stg li:last-child{padding-bottom:0!important}.stg .d::before{background:#111}.stg .c::before{background:#ff6a00}.stg .x::before{background:linear-gradient(45deg,transparent 42%,#111 42% 58%,transparent 58%),#fff}.stg span{display:block}.stg i{font-style:normal;font-size:.82em;background:#111;color:#fff;padding:1px 7px;margin-left:4px;white-space:nowrap}.stg .c i{background:#ff6a00;color:#000}.spk{font-weight:600}a.ro{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;background:#111;color:#fff;text-decoration:none;text-align:center;font-family:var(--f,inherit);margin:0 0 10px}a.ro:focus-visible{outline:3px solid #ff6a00;outline-offset:2px}.dvt{border-collapse:collapse;width:100%;margin:0 0 14px}.dvt th,.dvt td{border-bottom:1px solid #111;padding:8px 6px 8px 0;text-align:left;font-weight:400}.dvt td,.dvt tr:first-child th{font-weight:600;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -393,7 +395,7 @@ body.nw{background:#f7f5ef!important}body.nw footer{display:none}#exit{align-con
 <li>Hunts will be shown live in the House of Commons.</li>
 <li>Anyone who reports for assimilation before the vote will not be hunted.</li>
 <li>Parliament may move the line at any time.</li></ol></div>
-<div class="bx" id="vb"><h3>How will you vote?</h3><div id="vo"></div></div>
+<div class="bx" id="vb"><h3>Your vote</h3><div id="vo"></div></div>
 <div class="bx" id="cw"><h3>Five-minute crossword</h3><p>Free to every citizen. You will be timed. Finish it in five minutes to fill one square towards a vote.</p>
 <div id="cwt"><button id="cwz" hidden>Close</button><span id="cws">Tap a square to start</span><span id="cwn" aria-label="Your time">0:00</span></div>
 <div id="cwg" role="group" aria-label="Crossword, five by five"></div>
@@ -474,7 +476,7 @@ body.cwo{overflow:hidden}
 </style>
 <div id="shp" role="dialog" aria-label="Share" hidden><p id="shh"></p><img id="shi" alt=""><button class="k" id="shs">Share</button><button id="shc">Copy the words</button><button id="shx">Close</button></div>
 <footer>Fiction. An alternate reality game (ARG). Test version.<br><a href="https://shayneystudios.com" target="_blank" rel="noopener">© 2026 Shayney Studios</a></footer>
-<style>#kp{margin:0 0 26px}#kp h2{margin-bottom:8px}#kp p{margin:0 0 12px}#kp .b2{margin:0 0 10px}#kpm{overflow-wrap:anywhere}#sbx{max-width:440px;width:calc(100% - 32px);box-sizing:border-box;padding:24px 20px;background:#160900;color:#e9e3da;border:1px solid #ff6a00}#sbx::backdrop{background:#000c}#sbx h2{margin:0 0 12px;color:#ff6a00}#sbx p{margin:12px 0}#sbx input{width:100%;box-sizing:border-box;margin:6px 0}#sbx button,#sbx a.k{width:100%;box-sizing:border-box;display:block;text-align:center}#sbw{overflow-wrap:anywhere}#sbx [hidden]{display:none}#sbt{overflow-wrap:anywhere}#sbx #sbf .k,#sbx #sbk .k,#sbx a.k{background:#ff6a00;color:#000;border:0;min-height:50px;font:inherit;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center}#sbx input{min-height:48px;padding:0 12px;background:#000;color:#fff;border:1px solid #ff6a00;font:inherit}#ask small a{color:inherit}</style>
+<style>#kp{margin:0 0 26px}#kp h2{margin-bottom:8px}#kp p{margin:0 0 12px}#kp .b2{margin:0 0 10px}#kpm{overflow-wrap:anywhere}#sbx{max-width:440px;width:calc(100% - 32px);box-sizing:border-box;padding:24px 20px;background:#160900;color:#e9e3da;border:1px solid #ff6a00}#sbx::backdrop{background:#000c}#sbx h2{margin:0 0 12px;color:#ff6a00}#sbx p{margin:12px 0}#sbx input{width:100%;box-sizing:border-box;margin:6px 0}#sbx button,#sbx a.k{width:100%;box-sizing:border-box;display:block;text-align:center}#sbw{overflow-wrap:anywhere}#sbx [hidden]{display:none}#sbt{overflow-wrap:anywhere}#sbx #sbf .k,#sbx #sbk .k,#sbx a.k{background:#ff6a00;color:#000;border:0;min-height:50px;font:inherit;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center}#sbx input{min-height:48px;padding:0 12px;background:#000;color:#fff;border:1px solid #ff6a00;font:inherit}#ask small a{color:inherit}#askc{margin:0 0 22px}#askc h2{margin-bottom:8px}#askc p{margin:0 0 12px}#askn{width:100%;min-height:56px;padding:0 14px;margin:0 0 12px;background:#120700;border:1px solid var(--o);color:#fff;font:26px var(--f);letter-spacing:.2em}#askt{overflow-wrap:anywhere;font-weight:400;color:#fff}#askc .b2{margin:10px 0 0}.wtg #ask{display:none}</style>
 
 <script>
 // ---- Keeping citizens. The game above knows nothing about storage: it hands over a snapshot, and can be started from one.
@@ -495,7 +497,7 @@ body.cwo{overflow:hidden}
   window.L47page = (n, turn) => { if (paper) return paper[n];
     pages().then(() => turn(n)).catch(e => { const m = $('ins').querySelector('#wt'); if (m) m.textContent = e.code === 404 ? 'This page is still being printed. Please come back soon.' : e.code === 403 || e.code === 401 ? 'The State cannot find your subscription. Go to page 1 and enter your email under Subscribe.' : 'The page could not be delivered. Turn back, then try again.'; });
     return '<p id="wt" role="status">Your page is being delivered.</p>'; };
-  window.L47 = { get num() { return me?.live ? me.num : ''; }, fresh() { if (me?.live) { me.live = false; } last = ''; } };
+  window.L47 = { get num() { return me?.live ? me.num : ''; }, fresh() { if (me?.live) { me.live = false; } last = ''; window.L47note = ''; wait1(false); } };
   const pick = () => { const { deck, yr, ...s } = snap(); s.cw = { ...s.cw, t: Math.round(s.cw.t) }; return s; };
   const ready = s => Array.isArray(s.ans) && s.ans.length === 10 && ['res', 'glitch', 'paper', 'reg'].includes(s.at);
   let sent = 0, big = '';                          // at most one save every 12 seconds, except for a vote, an idea or leaving the page
@@ -507,7 +509,7 @@ body.cwo{overflow:hidden}
     busy = true; const r = window.L47now(), b = { state: s, p: r.p, k: r.k };
     try {
       if (!me?.live) { const o = await api('citizen', 'POST', { ...b, num: r.num }, null); me = { num: o.num, key: o.key, live: true }; store(); if (o.num !== r.num && s.at === 'res') window.L47show();
-        if (cfg.pay && !o.sub) { let y = false; try { const m = JSON.parse(localStorage.getItem('ldn2147mail') || '{}'); y = !!m.token && !!(await api('sub', 'POST', { ...m, quiet: true })).sub; } catch {} if (y !== !!s.sub) window.L47sub(y); } }   // a subscriber who takes the test again keeps the paper
+        if (cfg.pay && !o.sub) { let y = false; try { const m = proof(); if (m.token) { const o = await api('sub', 'POST', { ...m, quiet: true }); if (o.swap) { await swap(o.swap); busy = false; return; } y = !!o.sub; } } catch {} if (y !== !!s.sub) window.L47sub(y); } }   // a subscriber who takes the test again keeps the paper
       else { const o = await api('citizen', 'PUT', b); if (cfg.pay && typeof o.sub === 'boolean' && o.sub !== s.sub) window.L47sub(o.sub); }
       last = j; me.state = s; store(); box(''); payq();
     } catch (e) { if (e.code === 401) { me = null; store(); } box('Your place could not be saved just now. We will keep trying.'); }
@@ -523,10 +525,11 @@ body.cwo{overflow:hidden}
     if (!ok) b.innerHTML = '<h2>Your place is kept</h2><p>Come back on this device and enter your citizen number. To use another device, open your private link there.</p><button class="b2" data-k="c">Copy my private link</button><button class="b2" data-k="d">Delete my record</button><p id="kpm" role="status"></p>';
     if (msg || $('kpm').textContent.startsWith('Your place could')) $('kpm').textContent = msg;
   }
+  const swap = async w => { me = { ...w, live: true }; store(); await back(w); };                 // the email already had a citizen: they get their own number back
   async function back(who) {                       // open a citizen again: from the storage if it answers, from this device if it does not
     let st = null;
     try { st = (await api('citizen', 'GET', null, who)).state; } catch (e) { if (e.code === 401) return 'gone'; st = who.state; if (!st) return 'later'; }
-    me = { num: who.num, key: who.key, live: true, state: st }; store(); start(st); last = ''; box(''); return 'ok';
+    me = { num: who.num, key: who.key, live: true, state: st }; store(); start(st); window.L47seen(); last = ''; box(''); return 'ok';
   }
   const say = t => { $('retmsg').hidden = false; $('retmsg').textContent = t; };
   $('ret').addEventListener('submit', async e => { e.preventDefault(); e.stopImmediatePropagation();
@@ -536,8 +539,35 @@ body.cwo{overflow:hidden}
     say('Checking the file.'); const r = await back(me);
     if (r === 'gone') { me = null; store(); say('This citizen has been removed from the file.'); } else if (r === 'later') say('The file is closed just now. Please try again soon.');
   }, true);
-  $('ask').addEventListener('submit', () => setTimeout(async () => { if (!$('ask').hidden || PV) return; await save(true); box('');
-    if (cfg?.contact && me?.live) try { await api('email', 'POST', { email: $('email').value, news: $('news').checked }); } catch {} }, 50));
+  // ---- The letter. A code proves the email address is real and theirs. Then the State sends the letter, and shows it here.
+  const proof = () => { try { return JSON.parse(localStorage.getItem('ldn2147mail') || '{}'); } catch { return {}; } }, keepProof = (email, token) => { try { localStorage.setItem('ldn2147mail', JSON.stringify({ email, token })); } catch {} };
+  let askc = null, addr = '';
+  function wait1(on) { $('ask').parentNode.classList.toggle('wtg', !!on); if (askc) askc.hidden = !on; }
+  const open1 = note => { wait1(false); window.L47note = note; window.L47shown(); save(true); box(''); $('mail').scrollIntoView({ block: 'start' }); };
+  const safe = t => t.replace(/[&<>"]/g, c => '&#' + c.charCodeAt() + ';');
+  const went = (ok, sw) => open1((sw ? `The State already had a file for you, so you keep your number: LDN ${me.num.slice(0, 4)} ${me.num.slice(4)}. ` : '') + (ok ? `This letter has been sent to ${safe(addr)}. If you cannot see it, look in your junk folder.` : 'This letter could not be emailed, but you can read it here.'));
+  function noMail(m, x) { m.innerHTML = (x.code === 429 ? 'Too many codes have been sent. Try again in an hour.' : 'The email could not be sent just now.') + ' <button type="button" class="b2">Read the letter here instead</button>'; m.querySelector('button').onclick = () => { addr = ''; went(false); }; }
+  async function askCode(m) {
+    m.textContent = 'Checking the file.'; await save(true); for (let i = 0; i < 30 && busy; i++) await new Promise(r => setTimeout(r, 100)); if (!me?.live) await save(true);
+    if (!me?.live) return noMail(m, {});
+    const r = window.L47now(), p = proof();
+    try { const o = await api('email', 'POST', { email: addr, news: $('news').checked, x: r.x || '', sv: r.sv ?? null, token: p.email === addr ? p.token : '' }); m.textContent = '';
+      if ('sent' in o) { if (o.swap) await swap(o.swap); return went(o.sent, o.swap); }
+      if (!askc) { askc = document.createElement('form'); askc.id = 'askc'; askc.noValidate = true; $('ask').after(askc);
+        askc.innerHTML = '<h2>Prove who you are</h2><p><label for="askn"><span>We have sent a six-digit code to <b id="askt"></b>. Type it here to open your letter.</span></label></p><input id="askn" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><button class="go">Open my letter</button><p id="askm" class="err" role="alert"></p><p>The code works for 15 minutes. If it has not come, look in your junk folder.</p><button type="button" class="b2" id="askr">Send a new code</button><button type="button" class="b2" id="aske">Change the email address</button>';
+        askc.onsubmit = async e => { e.preventDefault(); $('askm').textContent = 'Checking the code.';
+          try { const o = await api('code', 'POST', { code: $('askn').value }); $('askm').textContent = ''; keepProof(addr, o.token); if (o.swap) await swap(o.swap); went(o.sent, o.swap); }
+          catch (x) { $('askm').textContent = x.code === 400 ? 'That is not the code. Please check it and try again.' : x.code === 410 ? 'That code has run out. Ask for a new one.' : 'That did not work. Please try again.'; } };
+        $('askr').onclick = async () => { await askCode($('askm')); if (!$('askm').textContent) $('askm').textContent = 'A new code is on its way. The old one no longer works.'; };
+        $('aske').onclick = () => { wait1(false); $('email').focus(); }; }
+      $('askt').textContent = addr; $('askn').value = ''; wait1(true); $('askn').focus(); }
+    catch (x) { if (x.code === 400) m.textContent = 'Please enter a valid email address.'; else noMail(m, x); }
+  }
+  let going = false;
+  document.addEventListener('submit', async e => { if (e.target !== $('ask') || PV || !cfg?.mail) return; e.preventDefault(); e.stopImmediatePropagation();
+    addr = $('email').value.trim().toLowerCase(); if (!addr || !$('email').checkValidity()) { $('err2').textContent = 'Please enter a valid email address.'; return; }
+    if (going) return; going = true; await askCode($('err2')); going = false; }, true);
+  $('ask').addEventListener('submit', () => setTimeout(() => { if ($('ask').hidden && !PV) { save(true); box(''); } }, 50));   // when emails are off, the letter is only shown
   const note = $('ask').querySelector('small'), foot = document.querySelector('footer');
   foot.insertAdjacentHTML('beforeend', '<br><a href="/privacy.html">Privacy</a>');
   // ---- Subscribing. Until payments are switched on in the office, the buttons open everything for nothing, as a test.
@@ -545,20 +575,20 @@ body.cwo{overflow:hidden}
   const unlocked = () => { clearInterval(poll); poll = 0; sbx?.close(); paper = null; window.L47sub(true); last = ''; save(true); };
   async function check() { if (document.hidden || !me?.live) return; try { if ((await api('sub')).sub) unlocked(); } catch {} }
   let mail = ''; const step = id => ['sbf', 'sbk', 'sbp'].forEach(x => { $(x).hidden = x !== id; });
-  function next(o) { if (o.sub) return unlocked(); step('sbp'); $('sba').href = o.link; $('sbw').textContent = 'Pay with this email: ' + mail; $('sba').focus(); clearInterval(poll); poll = setInterval(check, 6000); }
+  async function next(o) { if (o.swap) await swap(o.swap); if (o.sub) return unlocked(); step('sbp'); $('sba').href = o.link; $('sbw').textContent = 'Pay with this email: ' + mail; $('sba').focus(); clearInterval(poll); poll = setInterval(check, 6000); }
   function shop() {
     if (!sbx) { sbx = document.createElement('dialog'); sbx.id = 'sbx'; sbx.setAttribute('aria-labelledby', 'sbh'); document.body.append(sbx);
       sbx.innerHTML = '<h2 id="sbh">Subscribe to Acta London</h2><p>£4 a month. It renews every month until you cancel. Payment is taken by Payhip.</p><form id="sbf" novalidate><label for="sbe">Your email address</label><input id="sbe" type="email" autocomplete="email" maxlength="200"><p>We will email you a code, to check that the address is yours. Use the same email when you pay. Already subscribed? Enter it here to unlock the paper.</p><button class="k">Continue</button></form><form id="sbk" novalidate hidden><label for="sbn">The code we sent to <b id="sbt"></b></label><input id="sbn" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><p>It has six digits and works for 15 minutes. If it has not come, look in your junk folder.</p><button class="k">Check the code</button><button type="button" id="sbr" class="b2">Change the email or send a new code</button></form><div id="sbp" hidden><p><b id="sbw"></b></p><a id="sba" class="k" target="_blank" rel="noopener">Pay £4 a month on Payhip</a><p>Keep this page open. It unlocks by itself after you pay, usually within a minute.</p></div><p id="sbm" role="status"></p><button id="sbc" class="b2">Close</button>';
       $('sbc').onclick = () => sbx.close();
-      $('sbf').onsubmit = async e => { e.preventDefault(); const v = $('sbe').value.trim(); if (!v || !$('sbe').checkValidity()) { $('sbm').textContent = 'Please enter a valid email address.'; return; }
+      $('sbf').onsubmit = async e => { e.preventDefault(); const v = $('sbe').value.trim().toLowerCase(); if (!v || !$('sbe').checkValidity()) { $('sbm').textContent = 'Please enter a valid email address.'; return; }
         $('sbm').textContent = 'Checking the file.'; if (!me?.live) await save(true);
         if (!me?.live) { $('sbm').textContent = 'Your place could not be saved just now, so please do not pay yet. Try again in a minute.'; return; }
-        let m = {}; try { m = JSON.parse(localStorage.getItem('ldn2147mail') || '{}'); } catch {}
+        const m = proof();
         try { const o = await api('sub', 'POST', { email: v, token: m.email === v ? m.token : '' }); $('sbm').textContent = ''; mail = v;
           if (o.code) { step('sbk'); $('sbt').textContent = v; $('sbn').value = ''; $('sbn').focus(); } else next(o); }
         catch (x) { $('sbm').textContent = x.code === 400 ? 'Please enter a valid email address.' : x.code === 429 ? 'Too many codes have been sent. Please try again in an hour.' : 'The email could not be sent, so please do not pay yet. Try again in a minute.'; } };
       $('sbk').onsubmit = async e => { e.preventDefault(); $('sbm').textContent = 'Checking the code.';
-        try { const o = await api('code', 'POST', { code: $('sbn').value }); $('sbm').textContent = ''; try { localStorage.setItem('ldn2147mail', JSON.stringify({ email: mail, token: o.token })); } catch {} next(o); }
+        try { const o = await api('code', 'POST', { code: $('sbn').value }); $('sbm').textContent = ''; keepProof(mail, o.token); next(o); }
         catch (x) { $('sbm').textContent = x.code === 400 ? 'That is not the code. Please check it and try again.' : x.code === 410 ? 'That code has run out. Please ask for a new one.' : 'That did not work. Please try again.'; } };
       $('sbr').onclick = () => { step('sbf'); $('sbm').textContent = ''; $('sbe').focus(); }; }
     step('sbf'); $('sbm').textContent = ''; if (!$('sbe').value) $('sbe').value = $('email').value; sbx.showModal();
@@ -566,7 +596,9 @@ body.cwo{overflow:hidden}
   addEventListener('click', e => { if (PV || !cfg?.pay || !e.target.closest?.(SUBS) || snap().sub) return; e.preventDefault(); e.stopImmediatePropagation(); shop(); }, true);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && poll) check(); });
   let told = false; function payq() { if (told || !cfg?.pay || PV) return; told = true; const n = $('buy').nextElementSibling; if (n) n.textContent = 'It renews every month until you cancel. Payment is taken by Payhip.'; }
-  api('config', 'GET', null, null).then(c => { cfg = c; payq(); if (c.contact) note.innerHTML = 'Test version. Your email address is saved, but no emails are sent yet. <a href="/privacy.html">Privacy</a>'; else note.textContent = 'Test version. Your email address is not saved or sent.'; }).catch(() => { cfg = null; note.textContent = 'Test version. Your email address is not saved or sent.'; });
+  // The result of the vote is asked for whenever page 3 opens
+  let hs = 0; window.L47house = async () => { if (Date.now() - hs < 8000) return; hs = Date.now(); try { const o = await api('result', 'GET', null, null); if (JSON.stringify(o.result) !== JSON.stringify(window.L47res || null)) { window.L47res = o.result; window.L47ballot(); } } catch {} };
+  api('config', 'GET', null, null).then(c => { cfg = c; window.L47res = c.result || null; window.L47back = c.back || ''; payq(); note.innerHTML = c.mail ? 'We will email you a code to check the address is yours, then your letter. <a href="/privacy.html">Privacy</a>' : 'Your email address is not saved or sent.'; }).catch(() => { cfg = null; note.textContent = 'Your email address is not saved or sent.'; });
   window.L47go = () => {
     const m = /^#(\d{8})\.([\w-]{10,60})$/.exec(location.hash);
     if (m) { history.replaceState(null, '', location.pathname + location.search); say('Opening your file.'); $('gate').querySelector('#cit').value = m[1]; const w = { num: m[1], key: m[2] };
@@ -745,7 +777,7 @@ function score(a){                       // same answers always give the same re
   if(n[2]>=5) return {p,k:'obs',num,x:'glitch'};
   return {p,k:p>=75?'full':p>=50?'ord':p>=25?'obs':'low',num};
 }
-window.score=score;window.L47sub=v=>{sub=v;seen();if(at==='paper')paper(pn);else if(at==='reg')reg();else if(at==='res')result()};window.L47now=()=>now();window.L47show=()=>result();
+window.score=score;window.L47sub=v=>{sub=v;seen();if(at==='paper')paper(pn);else if(at==='reg')reg();else if(at==='res')result()};window.L47now=()=>now();window.L47show=()=>result();window.L47shown=()=>{shown=true;result()};window.L47ballot=()=>ballot();window.L47seen=()=>seen();
 
 const secs=['gate','sim','udoor','exit','city','quiz','res','glitch','paper','reg'], line=$('line'),u=$('u'),gap=$('gap'),fall=$('fall');
 // Sound: every note and noise is made here in the page. The glitch has effects; the assessment has music that grows question by question.
@@ -884,7 +916,7 @@ function result(){
   $('gt').textContent=`The Hunting Bill draws a line at 25%. You are at ${r.p}%. Subscribers can earn a vote on it.`;
   if(!shown){$('stat').innerHTML='(withheld)';return}
   $('stat').textContent=RES[r.k][0];
-  $('mail').innerHTML=`<h2>A letter from the State</h2><p><small>Test version: this letter is only shown here. It has not been emailed to you.</small></p><p>Citizen LDN ${r.num.slice(0,4)} ${r.num.slice(4)}${r.sv!=null?`<b style="color:#ff6a00;font-weight:400">${r.sv}</b>`:''}, your compliance is ${r.p}%.</p><p>Status: ${RES[r.k][0]}</p><p>${RES[r.k][1]}</p>${!yr?`<p>In issue seven, a thousand Founding Citizen places will open. ${sub?ASK:FIRST}</p>`:`<p>${mine()===3?'You are a founding citizen, one of the first thousand. You have three shields. If an issue comes out while you are below 25%, you lose a shield. With none left, you die, and your place is never filled.':'You are below 25%. You are a founding citizen, so we have taken a shield and not you. You have two left.'}</p>`}<p>Keep your citizen number. You will need it to return.</p><p>${$('news').checked?'The next Acta London will be sent to you. You will be assessed again when it arrives.':'You chose not to receive Acta London. Check this site when the next issue is out. You will be assessed again then.'} Your percentage can go down.</p>${r.x==='glitch'&&shut3?'<p>One line of this letter was not written by us. It has been removed.</p>':r.x==='glitch'?`<p><button id="in">${EXTRA.glitch}</button></p>`:r.x?`<p>${EXTRA[r.x]}</p>`:''}`;
+  $('mail').innerHTML=`<h2>A letter from the State</h2>${window.L47note?`<p><small>${window.L47note}</small></p>`:""}<p>Citizen LDN ${r.num.slice(0,4)} ${r.num.slice(4)}${r.sv!=null?`<b style="color:#ff6a00;font-weight:400">${r.sv}</b>`:''}, your compliance is ${r.p}%.</p><p>Status: ${RES[r.k][0]}</p><p>${RES[r.k][1]}</p>${!yr?`<p>In issue seven, a thousand Founding Citizen places will open. ${sub?ASK:FIRST}</p>`:`<p>${mine()===3?'You are a founding citizen, one of the first thousand. You have three shields. If an issue comes out while you are below 25%, you lose a shield. With none left, you die, and your place is never filled.':'You are below 25%. You are a founding citizen, so we have taken a shield and not you. You have two left.'}</p>`}<p>Keep your citizen number. You will need it to return.</p><p>${$('news').checked?'The next Acta London will be sent to you. You will be assessed again when it arrives.':'You chose not to receive Acta London. Check this site when the next issue is out. You will be assessed again then.'} Your percentage can go down.</p>${r.x==='glitch'&&shut3?'<p>One line of this letter was not written by us. It has been removed.</p>':r.x==='glitch'?`<p><button id="in">${EXTRA.glitch}</button></p>`:r.x?`<p>${EXTRA[r.x]}</p>`:''}`;
 }
 fall.addEventListener('click',async()=>{if(at!=='city')return;fx('tear');show('udoor')});
 // Shayney Studios is The Glitch: the button shows its real name for half a second, once each visit to this page
@@ -958,7 +990,7 @@ function recdraw(){
 $('paper').addEventListener('click',e=>{const D=e.target.closest('#rec button')?.dataset;if(!D)return;
   if('rs' in D){sub=true;seen();recdraw();$('rt').focus({preventScroll:true})}
   else if('ro' in D){idea.ok=true;me();ballot();recdraw();bar()}
-  else if('rv' in D){paper(1);$('vo').scrollIntoView({block:'center'})}});
+  else if('rv' in D){$('dvh')?.scrollIntoView({block:'start'})}});
 let onwant=false;
 function way(first){                          // how a wanted player gets off the Wanted page. Hunted Glitch readers have to wait for issue two.
   if(!$('way'))return;const r=now(),need=Math.ceil((25-r.p)/UP);if(first)onwant=r.p<25;
@@ -998,8 +1030,12 @@ function paper(n){
     if(pn===15&&word)solved();
     $('ins').querySelector('h2').focus({preventScroll:true});
   }
-  quiet(true);split();bar();me();ballot();comments();cwdraw();numdraw();recdraw();way(true);heads();listen();
+  quiet(true);split();bar();me();ballot();comments();cwdraw();numdraw();recdraw();records();way(true);heads();listen();
 }
+// The Records Office, on the last page: back issues, sold as PDFs in the Payhip shop. The link is set in the office
+function records(){if(pn!==16)return;const b=document.createElement('div'),u=window.L47back;b.className='bx';b.id='ro';
+  b.innerHTML='<h3>The Records Office</h3>'+(u?'<p>Missed an issue? Approved copies are kept here. You may print them at home. You may not correct them.</p><a class="k ro" target="_blank" rel="noopener">Get back issues</a><p class="no">Opens our shop on Payhip.</p>':'<p>Approved copies of past issues will be kept here. This is the first issue, so nobody has missed anything. We checked.</p>');
+  if(u)b.querySelector('a').href=u;$('ins').querySelector('.nt').before(b)}
 // ---- Page 15 number puzzles. Unseen: 12 steps, gate to marsh; a house beside the route sees you, a house you walk through does not.
 const UN={"v": [0, 1, 3, 7, 2, 4, 3, 1, 7, 5, 9, 5, 6, 8, 2, 8, 8, 2, 4, 3, 7, 1, 2, 4, 0], "best": 15, "max": 12},NN={"sum": [10, 17, 18, 12, 24, 9], "at": 6, "is": 5};
 let idea={t:"",ok:false};
@@ -1213,12 +1249,28 @@ function me(){
 function ballot(){
   const num=score(ans).num,n=Math.min(got(),NEED);
   $('vo').innerHTML=hunted&&!cast?'<p>Your vote has been withdrawn. Hunted citizens do not vote.</p>':n<NEED||!sub?`<p>${sub?`You are a subscriber, so you can earn a vote. Fill the five squares.`:`Subscribers can earn a vote. Subscribe, and fill the five squares.`}</p><p>Each mistake you report in this month’s paper fills one. Finishing the crossword in five minutes fills one too.</p><div id="tk" role="img" aria-label="${n} of ${NEED} squares filled">${Array.from({length:NEED},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><p class="no">${n} of ${NEED} filled${intime()?', with the crossword':''}</p>${sub?'':'<button class="k" data-vs style="width:100%;margin-top:4px">Subscribe: £4 a month</button>'}`
-  :!cast?`<p>You have earned your vote. Should the Hunting Bill become law?</p><div id="vt">${['For','Against','Abstain'].map(v=>`<button data-v="${v}" aria-pressed="${v===vote}">${v}</button>`).join('')}</div>${vote?`<button class="k" data-c style="width:100%">Cast my vote: ${vote}</button>`:''}<p class="no" style="margin-top:10px">Your vote stays on your record.</p>`
-  :`<p><b>${vote==='Abstain'?'Your abstention has been noted.':'Your vote has been recorded.'}</b> Citizen LDN ${num.slice(0,4)} ${num.slice(4)}: ${vote}.</p><p>${{For:'Thank you. We expected nothing less.',Against:'Thank you. We will remember.',Abstain:'You had nothing to say. We find that interesting.'}[vote]}</p><p>The result will be in the next Acta London.</p>`;
+  :!cast?RS()?'<p>The doors are locked. You did not vote on this bill.</p><button class="k" data-p="3" style="width:100%">See the result, page 3</button>'
+    :'<p>You have earned your vote. The House divides on page 3.</p><button class="k" data-p="3" style="width:100%">Go to the vote, page 3</button>'
+  :`${done(num)}<p>${RS()?'The result is on page 3.':'The result will be on page 3 when the doors are locked.'}</p><button class="k" data-p="3" style="width:100%">Go to page 3</button>`;
+  house(num,n);
 }
+// ---- The division, on page 3. The stages are the real ones: a bill is read, debated, voted on, picked over, and sent to the other House.
+let pres=null;const RS=()=>pres||window.L47res||null, SAY={For:'Aye',Against:'No',Abstain:'Abstained'};
+const done=num=>`<p><b>${vote==='Abstain'?'Your abstention has been noted.':'Your vote has been recorded.'}</b> Citizen LDN ${num.slice(0,4)} ${num.slice(4)}: ${SAY[vote]}.</p><p>${{For:'Thank you. We expected nothing less.',Against:'Thank you. We will remember.',Abstain:'You had nothing to say. We find that interesting.'}[vote]}</p>`;
+const STAGES=[['First reading','The name of the bill is read out. Nobody votes.'],['Second reading','The House debates the idea of the bill, then votes. Citizens vote here.'],['Committee stage','A few members go through it line by line, and change it.'],['Report stage','The changes are shown to the whole House.'],['Third reading','The last debate, and the last vote in this House.'],['The other House','The Lords do all of it again.'],['Royal Assent','It becomes law.']], STAGE=1;   // counted from 0: this month is the second reading
+function house(num,n){
+  if(pn!==3||!$('ins').querySelector('ol'))return;let b=$('dv');
+  if(!b){b=document.createElement('div');b.id='dv';$('ins').querySelector('ol').after(b);
+    b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const D=t.dataset;if(D.v)vote=D.v;else if('c' in D)cast=true;else if('t' in D)pres=TRY[D.t];else return;const v=D.v;ballot();if(v)$('dv').querySelector(`[data-v="${v}"]`)?.focus({preventScroll:true});else $('dvh')?.scrollIntoView({block:'nearest'})});window.L47house?.()}
+  const R=RS(),a=R?.state.For||0,z=R?.state.Against||0,pa=R?.people.For||0,pz=R?.people.Against||0,ab=R?.people.Abstain||0,tie=a===z,won=a>=z,side=(x,y)=>x>y?'Aye':x<y?'No':'the same on both sides';
+  b.innerHTML=`<div class="bx"><h3>Where the bill is now</h3><ol class="stg">${STAGES.map(([t,d],i)=>{const c=i<STAGE||(R&&won&&i===STAGE)?'d':i===STAGE?R?'x':'c':'';return `<li class="${c}"${c==='c'?' aria-current="step"':''}><b>${t}</b>${c==='d'?' <i>Done</i>':c==='c'?' <i>This month</i>':c==='x'?' <i>Lost</i>':R&&won&&i===STAGE+1?' <i>Next month</i>':''}<span>${d}</span></li>`}).join('')}</ol></div>`
+  +(R?`<div class="bx" id="dvh"><h3>The result</h3><p>“Order. The Ayes to the right, ${a}. The Noes to the left, ${z}.”</p><p class="spk">${tie?'“The votes are equal. The Speaker votes Aye, so that the debate can go on.”':won?'“So the Ayes have it, the Ayes have it. Unlock.”':'“So the Noes have it, the Noes have it. Unlock.”'}</p><table class="dvt"><tr><th></th><th>Aye</th><th>No</th></tr><tr><th>One person, one vote</th><td>${pa}</td><td>${pz}</td></tr><tr><th>The State’s count</th><td>${a}</td><td>${z}</td></tr></table>${ab?`<p>${ab} abstained. We have their numbers.</p>`:''}${side(pa,pz)!==side(a,z)?`<p>Citizens voted ${side(pa,pz)==='Aye'||side(pa,pz)==='No'?side(pa,pz):'equally'}. The State counted ${tie?'a tie':won?'Aye':'No'}. The elite count as ten. This is called balance.</p>`:''}${cast?`<p>You voted ${vote==='Abstain'?'for nothing':SAY[vote]}.</p>`:''}</div><div class="bx"><h3>What happens next</h3>${won?'<p>The bill passes its second reading. That does not make it law. It means the House likes the idea.</p><p>Next month it goes to committee. A few members will go through it line by line, and citizens will be asked what should change.</p>':'<p>The bill falls. It can’t come back in this session of Parliament.</p><p>Nobody may be hunted under it. The State has thanked citizens for their honesty, and has kept the list of who voted.</p><p>Another bill is being written. It has a kinder name.</p>'}</div>`
+  :`<div class="bx" id="dvh"><h3>The House divides</h3><p>The question is that the Hunting Bill be now read a second time.</p><p>Aye means the bill goes on to the next stage. No means it falls.</p>${hunted&&!cast?'<p>Your vote has been withdrawn. Hunted citizens do not vote.</p>':cast?done(num)+'<p>The result will be read out here when the doors are locked.</p>':n<NEED?`<p><b>You have filled ${n} of ${NEED} squares.</b> Report mistakes in the paper, or finish the crossword in five minutes, to earn your vote.</p>`:`<div id="vt">${['For','Against','Abstain'].map(v=>`<button data-v="${v}" aria-pressed="${v===vote}">${{For:'Aye',Against:'No',Abstain:'Abstain'}[v]}</button>`).join('')}</div>${vote?`<button class="k" data-c style="width:100%">${{For:'Walk through the Aye lobby',Against:'Walk through the No lobby',Abstain:'Stay in your seat'}[vote]}</button>`:''}<p class="no" style="margin-top:10px">You can vote once. Your vote stays on your record.</p>`}</div>`)
+  +(typeof PV==='undefined'||PV?'<div class="bx"><h3>Preview tools</h3><p>Players do not see this box.</p><button class="k" data-t="0">Voting open</button> <button class="k" data-t="1">Ayes win, by the State’s count</button> <button class="k" data-t="2">Noes win</button> <button class="k" data-t="3">A tie</button></div>':'');
+}
+const TRY=[null,{people:{For:41,Against:68,Abstain:7},state:{For:131,Against:86,Abstain:7}},{people:{For:22,Against:90,Abstain:4},state:{For:58,Against:108,Abstain:4}},{people:{For:30,Against:30,Abstain:0},state:{For:48,Against:48,Abstain:0}}];
 $('read').addEventListener('click',()=>paper(1));
 $('pback').addEventListener('click',()=>{mode='';pick=null;result()});
-$('vo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||'vs' in b.dataset)return;if(b.dataset.v)vote=b.dataset.v;else cast=true;ballot()});
 $('tox').addEventListener('click',()=>$('ix').scrollIntoView());
 $('buy').addEventListener('click',()=>{sub=true;seen();paper(2)});
 $('p7').addEventListener('click',()=>{yr=!yr;if(yr)sub=true;$('p7').textContent=yr?'Go back to issue one':'Preview issue seven: be a Founding Citizen';seen();result()});
@@ -1241,7 +1293,7 @@ $('paper').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='rf
 $('paper').addEventListener('keydown',e=>{if(!cwi&&(e.key==='Enter'||e.key===' ')&&choose(e)){e.preventDefault();$('rc').lastElementChild.focus()}});
 $('rc').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;
   if(a==='send')return report();
-  pick=null;bar();if(a==='vote'){if(pn>1)paper(1);$('vb').scrollIntoView({block:'center'})}});
+  pick=null;bar();if(a==='vote'){if(pn!==3)paper(3);$('dvh')?.scrollIntoView({block:'start'})}});
 $('begin').addEventListener('click',()=>{ans=[];deal();ask()});
 $('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ans.push(+b.dataset.k);ask()}});
 $('back').addEventListener('click',()=>{ans.pop();ask()});
